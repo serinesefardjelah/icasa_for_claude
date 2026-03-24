@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipojo xmlns="org.apache.felix.ipojo">
+  <component classname="PresenceTemperatureManagerImpl" name="PresenceTemperatureManager">
+    <requires aggregate="true" optional="true" specification="fr.liglab.adele.icasa.device.presence.PresenceSensor" field="presenceSensors">
+      <callback method="bindPresenceSensor" type="bind"/>
+      <callback method="unbindPresenceSensor" type="unbind"/>
+    </requires>
+    <callback method="start" transition="validate"/>
+    <callback method="stop" transition="invalidate"/>
+    <requires optional="true" specification="fr.liglab.adele.icasa.service.location.PersonLocationService" field="personLocationService"/>
+    <provides specifications="PresenceTemperatureAdministration"/>
+    <requires optional="true" specification="temperature.conf.TemperatureConfiguration" field="temperatureConfig"/>
+  </component>
+  <instance component="PresenceTemperatureManager" name="PresenceTemperatureManager-3"/>
+</ipojo>

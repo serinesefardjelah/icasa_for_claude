@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ipojo xmlns="org.apache.felix.ipojo">
+  <component classname="TemperatureControllerImpl" name="TemperatureController">
+    <requires aggregate="true" optional="true" specification="fr.liglab.adele.icasa.device.temperature.Heater" field="heaters">
+      <callback method="bindHeater" type="bind"/>
+      <callback method="unbindHeater" type="unbind"/>
+    </requires>
+    <requires aggregate="true" optional="true" specification="fr.liglab.adele.icasa.device.temperature.Cooler" field="coolers">
+      <callback method="bindCooler" type="bind"/>
+      <callback method="unbindCooler" type="unbind"/>
+    </requires>
+    <requires aggregate="true" optional="true" specification="fr.liglab.adele.icasa.device.temperature.Thermometer" field="thermometers">
+      <callback method="bindThermometer" type="bind"/>
+      <callback method="unbindThermometer" type="unbind"/>
+    </requires>
+    <callback method="start" transition="validate"/>
+    <callback method="stop" transition="invalidate"/>
+    <provides specifications="temperature.conf.TemperatureConfiguration"/>
+  </component>
+  <instance component="TemperatureController" name="my.temperature.controller"/>
+</ipojo>
